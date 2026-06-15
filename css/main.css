@@ -100,8 +100,14 @@ textarea {
  * https://github.com/tonsky/FiraCode/blob/master/LICENSE
 */
 @font-face {
-  font-family: "Fira Code Bold";
-  src: url(https://cdn.rawgit.com/tonsky/FiraCode/master/distr/ttf/FiraCode-Bold.ttf) format("truetype");
+  font-family: "Fira Code";
+  src:
+    url("../fonts/FiraCode-Bold.woff2") format("woff2"),
+    url("../fonts/FiraCode-Bold.woff") format("woff"),
+    url("../fonts/FiraCode-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 html, body {
@@ -135,7 +141,7 @@ a:hover {
 
 .lead {
   font-size: 160%;
-  font-family: "Fira Code Bold", monospace;
+  font-family: "Fira Code", monospace;
   font-weight: bold;
 }
 
