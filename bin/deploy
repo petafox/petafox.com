@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROFILE="${1:-petafox.com}"
+BUCKET="www.petafox.com"
+DISTRIBUTION_ID="E1SB3ONBFPUPRV"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+command -v aws >/dev/null 2>&1 || {
+  echo "aws command not found. Install AWS CLI first." >&2
+  exit 1
+}
+
+cd "$ROOT_DIR"
+
+aws s3 cp index.html "s3://${BUCKET}/index.html" --profile "$PROFILE"
+aws s3 cp 404.html "s3://${BUCKET}/404.html" --profile "$PROFILE"
+aws s3 sync css "s3://${BUCKET}/css" --delete --profile "$PROFILE"
+aws s3 sync fonts "s3://${BUCKET}/fonts" --delete --profile "$PROFILE"
+aws s3 sync img "s3://${BUCKET}/img" --delete --profile "$PROFILE"
+
+aws cloudfront create-invalidation \
+  --distribution-id "$DISTRIBUTION_ID" \
+  --paths "/*" \
+  --profile "$PROFILE"
